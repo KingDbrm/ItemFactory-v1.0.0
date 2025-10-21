@@ -62,6 +62,9 @@ class ItemFactory {
 		if (is_string($id)){
 			if (str_contains($id, ":") and !str_contains($id, "minecraft")){
 				[$id, $meta] = explode(":", $id, 2);
+				if (is_int($meta)){
+					$id = $id . ":" . $meta;
+				}
 			}
 			try {
 				$item = StringToItemParser::getInstance()->parse((string)$id) ?? LegacyStringToItemParser::getInstance()->parse((string) $id . ":" . (string) $meta);
